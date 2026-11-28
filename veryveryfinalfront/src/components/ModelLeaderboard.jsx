@@ -1,67 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { fetchModelsComparison } from '../utils/webAudioSynth';
+import modelComparisonData from '../utils/model_comparison.json';
 
-// Fallback initial benchmark data based on trained models
-const fallbackBenchmark = {
-  champion_model: {
-    name: "K-Nearest Neighbors (KNN)",
-    accuracy: 87.74,
-    f1_score: 87.65,
-    pickle_file: "best_model.pkl"
-  },
-  models_leaderboard: [
-    {
-      name: "K-Nearest Neighbors (KNN)",
-      accuracy: 87.74,
-      f1_score: 87.65,
-      train_time_sec: 0.15,
-      description: "Instance-based learning using Euclidean distance in scaled spectral space."
-    },
-    {
-      name: "MLP Neural Network",
-      accuracy: 86.99,
-      f1_score: 86.92,
-      train_time_sec: 14.20,
-      description: "Deep multi-layer feedforward artificial neural network with ReLU & Adam."
-    },
-    {
-      name: "Random Forest",
-      accuracy: 86.34,
-      f1_score: 86.28,
-      train_time_sec: 6.80,
-      description: "Ensemble of 150 bagged decision trees with variance reduction."
-    },
-    {
-      name: "Support Vector Machine (SVC RBF)",
-      accuracy: 84.58,
-      f1_score: 84.45,
-      train_time_sec: 28.50,
-      description: "Radial Basis Function kernel maximizing margin boundaries."
-    },
-    {
-      name: "Gradient Boosting",
-      accuracy: 83.92,
-      f1_score: 83.80,
-      train_time_sec: 85.10,
-      description: "Sequential boosted ensemble minimizing gradient loss."
-    },
-    {
-      name: "Logistic Regression",
-      accuracy: 71.97,
-      f1_score: 71.85,
-      train_time_sec: 2.10,
-      description: "Multinomial linear classifier with L2 regularization."
-    },
-    {
-      name: "Decision Tree",
-      accuracy: 65.40,
-      f1_score: 65.20,
-      train_time_sec: 0.85,
-      description: "Single decision tree splitting on Gini impurity."
-    }
-  ]
-};
+// Baseline benchmark data synchronized with best_model.pkl
+const fallbackBenchmark = modelComparisonData;
 
 const ModelLeaderboard = () => {
   const [data, setData] = useState(fallbackBenchmark);

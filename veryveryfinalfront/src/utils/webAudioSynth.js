@@ -310,41 +310,91 @@ export const DEMO_TRACKS = [
     id: 'demo-rock',
     title: 'Neon Overdrive (Rock)',
     genre: 'Rock',
-    duration: '0:15',
+    duration: '0:30',
     color: '#EF4444',
-    features: { centroid: 2480, zcr: 0.084, rms: 0.38, chroma: 0.72 }
+    audioPath: '/samples/rock.wav',
+    features: { centroid: 2090, zcr: 0.088, rms: 0.14, chroma: 0.72 }
   },
   {
-    id: 'demo-synthwave',
-    title: 'Cyberpunk Drive (Disco/Pop)',
+    id: 'demo-disco',
+    title: 'Cyberpunk Drive (Disco)',
     genre: 'Disco',
-    duration: '0:15',
+    duration: '0:30',
     color: '#EC4899',
-    features: { centroid: 1950, zcr: 0.052, rms: 0.42, chroma: 0.81 }
+    audioPath: '/samples/disco.wav',
+    features: { centroid: 2331, zcr: 0.096, rms: 0.13, chroma: 0.81 }
   },
   {
     id: 'demo-jazz',
     title: 'Midnight Velvet (Jazz)',
     genre: 'Jazz',
-    duration: '0:15',
+    duration: '0:30',
     color: '#F59E0B',
-    features: { centroid: 1320, zcr: 0.038, rms: 0.22, chroma: 0.89 }
+    audioPath: '/samples/jazz.wav',
+    features: { centroid: 1834, zcr: 0.052, rms: 0.08, chroma: 0.89 }
   },
   {
     id: 'demo-classical',
     title: 'Nocturne Opus 9 (Classical)',
     genre: 'Classical',
-    duration: '0:15',
+    duration: '0:30',
     color: '#06B6D4',
-    features: { centroid: 950, zcr: 0.021, rms: 0.15, chroma: 0.65 }
+    audioPath: '/samples/classical.wav',
+    features: { centroid: 1345, zcr: 0.038, rms: 0.04, chroma: 0.65 }
   },
   {
     id: 'demo-reggae',
     title: 'Island Breeze (Reggae)',
     genre: 'Reggae',
-    duration: '0:15',
+    duration: '0:30',
     color: '#10B981',
-    features: { centroid: 1450, zcr: 0.041, rms: 0.29, chroma: 0.74 }
+    audioPath: '/samples/reggae.wav',
+    features: { centroid: 2268, zcr: 0.076, rms: 0.11, chroma: 0.74 }
+  },
+  {
+    id: 'demo-metal',
+    title: 'Iron Velocity (Metal)',
+    genre: 'Metal',
+    duration: '0:30',
+    color: '#E11D48',
+    audioPath: '/samples/metal.wav',
+    features: { centroid: 3017, zcr: 0.124, rms: 0.16, chroma: 0.78 }
+  },
+  {
+    id: 'demo-blues',
+    title: 'Smoky Delta (Blues)',
+    genre: 'Blues',
+    duration: '0:30',
+    color: '#3B82F6',
+    audioPath: '/samples/blues.wav',
+    features: { centroid: 1902, zcr: 0.082, rms: 0.13, chroma: 0.68 }
+  },
+  {
+    id: 'demo-hiphop',
+    title: 'Urban Boom-Bap (Hip-Hop)',
+    genre: 'Hip-Hop',
+    duration: '0:30',
+    color: '#A855F7',
+    audioPath: '/samples/hiphop.wav',
+    features: { centroid: 2556, zcr: 0.098, rms: 0.15, chroma: 0.85 }
+  },
+  {
+    id: 'demo-pop',
+    title: 'Radiant Glow (Pop)',
+    genre: 'Pop',
+    duration: '0:30',
+    color: '#F43F5E',
+    audioPath: '/samples/pop.wav',
+    features: { centroid: 3028, zcr: 0.106, rms: 0.16, chroma: 0.79 }
+  },
+  {
+    id: 'demo-country',
+    title: 'Nashville Sun (Country)',
+    genre: 'Country',
+    duration: '0:30',
+    color: '#D97706',
+    audioPath: '/samples/country.wav',
+    features: { centroid: 1637, zcr: 0.058, rms: 0.10, chroma: 0.71 }
   }
 ];
 

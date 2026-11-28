@@ -89,7 +89,7 @@ const Hero = ({ onQuickStartDemo }) => {
               className="btn-cyber-outline"
               onClick={() => {
                 playUISound('success');
-                playGenreSynth('synthwave', 3);
+                playGenreSynth('disco', 3);
                 if (onQuickStartDemo) onQuickStartDemo();
               }}
             >

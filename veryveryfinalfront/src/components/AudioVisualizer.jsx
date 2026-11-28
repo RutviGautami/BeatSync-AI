@@ -65,8 +65,9 @@ const AudioVisualizer = ({ audioUrl, isPlaying, onTogglePlay, trackName = 'Sourc
     const ctx = canvas.getContext('2d');
 
     const render = () => {
+      if (!canvas || !canvas.parentElement) return;
       animationFrameRef.current = requestAnimationFrame(render);
-      const width = canvas.width = canvas.parentElement.clientWidth;
+      const width = canvas.width = canvas.parentElement.clientWidth || 300;
       const height = canvas.height = canvas.parentElement.clientHeight || 200;
 
       ctx.clearRect(0, 0, width, height);

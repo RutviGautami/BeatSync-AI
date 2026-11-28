@@ -82,7 +82,7 @@
       "name": "Support Vector Machine (SVC RBF)",
       "accuracy": 91.34,
       "f1_score": 91.33,
-      "train_time_sec": 8.51,
+      "train_time_sec": 34.23,
       "description": "Radial Basis Function kernel maximizing margin boundaries.",
       "classification_report": {
         "blues": {
@@ -141,7 +141,7 @@
       "name": "K-Nearest Neighbors (KNN)",
       "accuracy": 89.34,
       "f1_score": 89.32,
-      "train_time_sec": 0.0,
+      "train_time_sec": 0.01,
       "description": "Instance-based learning using Euclidean distance in scaled spectral space.",
       "classification_report": {
         "blues": {
@@ -200,7 +200,7 @@
       "name": "MLP Neural Network",
       "accuracy": 87.29,
       "f1_score": 87.32,
-      "train_time_sec": 10.71,
+      "train_time_sec": 93.89,
       "description": "Deep multi-layer feedforward artificial neural network with ReLU & Adam.",
       "classification_report": {
         "blues": {
@@ -259,7 +259,7 @@
       "name": "Random Forest",
       "accuracy": 87.14,
       "f1_score": 87.09,
-      "train_time_sec": 1.04,
+      "train_time_sec": 6.7,
       "description": "Ensemble of 150 bagged decision trees with variance reduction.",
       "classification_report": {
         "blues": {
@@ -318,7 +318,7 @@
       "name": "Gradient Boosting",
       "accuracy": 86.99,
       "f1_score": 86.99,
-      "train_time_sec": 214.18,
+      "train_time_sec": 610.98,
       "description": "Sequential boosted ensemble minimizing gradient loss.",
       "classification_report": {
         "blues": {
@@ -377,7 +377,7 @@
       "name": "Logistic Regression",
       "accuracy": 71.97,
       "f1_score": 71.78,
-      "train_time_sec": 0.53,
+      "train_time_sec": 14.92,
       "description": "Multinomial linear classifier with L2 regularization.",
       "classification_report": {
         "blues": {
@@ -436,7 +436,7 @@
       "name": "Decision Tree",
       "accuracy": 63.41,
       "f1_score": 63.48,
-      "train_time_sec": 0.61,
+      "train_time_sec": 1.91,
       "description": "Single decision tree splitting on Gini impurity.",
       "classification_report": {
         "blues": {
@@ -492,5 +492,5 @@
       }
     }
   ],
-  "updated_at": "2026-09-18 09:17:18"
+  "updated_at": "2026-09-25 11:23:09"
 }

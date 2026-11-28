@@ -10,16 +10,19 @@ const PredictionResult = ({ isPredicting, prediction, file, selectedDemo }) => {
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
   const [audioUrl, setAudioUrl] = useState(null);
 
-  // Generate object URL for uploaded file or fallback
+  // Generate object URL for uploaded file or demo preset sample
   useEffect(() => {
     if (file) {
       const url = URL.createObjectURL(file);
       setAudioUrl(url);
       return () => URL.revokeObjectURL(url);
+    } else if (selectedDemo) {
+      const gname = selectedDemo.genre.toLowerCase().replace(/[^a-z]/g, '');
+      setAudioUrl(selectedDemo.audioPath || `/samples/${gname}.wav`);
     } else {
       setAudioUrl(null);
     }
-  }, [file]);
+  }, [file, selectedDemo]);
 
   // Top 3 Genre probabilities calculation (Uses real pickled model probabilities when available)
   const probs = useMemo(() => {
@@ -346,7 +349,7 @@ const PredictionResult = ({ isPredicting, prediction, file, selectedDemo }) => {
                 audioUrl={audioUrl}
                 isPlaying={isPlayingAudio}
                 onTogglePlay={setIsPlayingAudio}
-                trackName={file ? file.name : 'Analyzed Track'}
+                trackName={file ? file.name : (selectedDemo ? selectedDemo.title : `${prediction.genre} Benchmark Track`)}
               />
             </div>
           )}

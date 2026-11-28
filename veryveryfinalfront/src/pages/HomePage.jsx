@@ -22,6 +22,22 @@ const HomePage = () => {
   const [isPredicting, setIsPredicting] = useState(false);
   const [prediction, setPrediction] = useState(null);
   const [backendStatus, setBackendStatus] = useState({ online: false, checking: true });
+  const activeSynthRef = React.useRef(null);
+
+  const stopActiveSynth = () => {
+    if (activeSynthRef.current) {
+      try {
+        activeSynthRef.current.stop();
+      } catch (e) {}
+      activeSynthRef.current = null;
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      stopActiveSynth();
+    };
+  }, []);
 
   // Poll backend health status
   useEffect(() => {
@@ -41,21 +57,24 @@ const HomePage = () => {
   }, []);
 
   const handleFileUpload = (uploadedFile) => {
+    stopActiveSynth();
     setFile(uploadedFile);
     setSelectedDemo(null);
     setPrediction(null);
   };
 
   const handleSelectDemo = (demo) => {
+    stopActiveSynth();
     setSelectedDemo(demo);
     setFile(null);
     setPrediction(null);
-    playGenreSynth(demo.genre, 2);
+    activeSynthRef.current = playGenreSynth(demo.genre, 2.5);
   };
 
   const handlePredict = async () => {
     if (!file && !selectedDemo) return;
     
+    stopActiveSynth();
     playUISound('success');
     setIsPredicting(true);
     setPrediction(null);
@@ -157,6 +176,7 @@ const HomePage = () => {
 
 
   const handleReset = () => {
+    stopActiveSynth();
     setFile(null);
     setSelectedDemo(null);
     setPrediction(null);
